@@ -141,7 +141,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha # same layers as the build above, so nothing is rebuilt
 
-      - uses: sigstore/cosign-installer@v4
+      - uses: sigstore/cosign-installer@v4.1.4
         if: env.PUBLISH == 'true'
 
       - name: Sign the image (keyless)
@@ -152,7 +152,7 @@ jobs:
 
       - name: Attest build provenance
         if: env.PUBLISH == 'true'
-        uses: actions/attest-build-provenance@v4.1.4
+        uses: actions/attest-build-provenance@v4
         with:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ steps.push.outputs.digest }}
