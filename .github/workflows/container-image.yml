@@ -152,7 +152,7 @@ jobs:
 
       - name: Attest build provenance
         if: env.PUBLISH == 'true'
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest-build-provenance@v4.1.4
         with:
           subject-name: ${{ env.IMAGE }}
           subject-digest: ${{ steps.push.outputs.digest }}
