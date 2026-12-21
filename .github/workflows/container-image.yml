@@ -36,6 +36,10 @@ on:
         description: Target platforms, comma-separated
         type: string
         default: linux/amd64
+      attest:
+        description: Attach build provenance (not available for private repos on a personal account)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -151,7 +155,7 @@ jobs:
         run: cosign sign --yes "${IMAGE}@${DIGEST}"
 
       - name: Attest build provenance
-        if: env.PUBLISH == 'true'
+        if: env.PUBLISH == 'true' && inputs.attest
         uses: actions/attest-build-provenance@v4
         with:
           subject-name: ${{ env.IMAGE }}
